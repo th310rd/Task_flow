@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<VBox prefHeight="800.0" prefWidth="1200.0" spacing="20" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController"
+      stylesheets="@hello-view.css" alignment="TOP_CENTER"
+      style="-fx-background-color: white;">
+
+    <!-- Centered Logo -->
+    <HBox alignment="CENTER">
+        <ImageView fitHeight="180.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@task-manager-high-resolution-logo.png" />
+            </image>
+        </ImageView>
+    </HBox>
+
+    <!-- Input Section -->
+    <GridPane hgap="20" vgap="15" alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints minWidth="300"/>
+        </columnConstraints>
+
+        <Label text="Task Title:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="titleField" promptText="Enter task title" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Task Description:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextArea fx:id="descField" promptText="Enter task description" prefRowCount="3"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Due Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dueDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Priority:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="priorityComboBox" promptText="Select priority" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Assigned User:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="assignedUserComboBox" promptText="Users" prefWidth="200"
+                  GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Action Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Add Task" onAction="#addTask"/>
+        <Button text="Edit Task" onAction="#editTask"/>
+        <Button text="Delete Task" onAction="#deleteTask"/>
+        <Button text="Clear" onAction="#clearFields"/>
+    </HBox>
+
+    <!-- Task Table Centered and Improved -->
+    <HBox alignment="CENTER">
+        <TableView fx:id="taskTable" prefHeight="350" prefWidth="850">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="80" text="ID">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="id"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="completedColumn" prefWidth="120" text="Completed">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="completed"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="dueDateColumn" prefWidth="130" text="Due Date">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="dueDate"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="priorityColumn" prefWidth="100" text="Priority">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="priority"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="assignedUserColumn" prefWidth="200" text="Assigned User">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="assignedUser"/>
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </HBox>
+
+    <!-- Completion Button -->
+    <HBox alignment="CENTER">
+        <Button fx:id="completeButton" text="Mark as Completed/not Completed" onAction="#handleCompleteButtonAction"/>
+    </HBox>
+
+    <padding>
+        <Insets top="20" right="40" bottom="20" left="40"/>
+    </padding>
+</VBox>

@@ -1,0 +1,32 @@
+.root {
+  -fx-background-color: #6390f1;
+  -fx-font-family: Arial, sans-serif;
+}
+
+.signup-box {
+  -fx-background-color: white;
+  -fx-border-radius: 10;
+  -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.title {
+  -fx-font-size: 20;
+  -fx-font-weight: bold;
+}
+
+.input-field {
+  -fx-pref-width: 200px;
+  -fx-pref-height: 30px;
+  -fx-background-radius: 5;
+  -fx-border-color: #ccc;
+}
+
+.next-button {
+  -fx-pref-width: 200px;
+  -fx-pref-height: 30px;
+  -fx-background-color: #6390f1;
+  -fx-text-fill: white;
+  -fx-background-radius: 5;
+  -fx-padding: 10;
+  -fx-cursor: hand;
+}

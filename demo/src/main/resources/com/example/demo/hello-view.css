@@ -1,0 +1,59 @@
+/* Task Manager View Styles */
+.root, .scroll-pane, .vbox {
+    -fx-background-color: white;
+}
+
+.label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474f;
+    -fx-padding: 0 0 5px 0;
+}
+
+.text-field, .text-area, .date-picker, .combo-box {
+    -fx-font-size: 14px;
+    -fx-padding: 10px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cfd8dc;
+    -fx-background-color: #ffffff;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 8px 24px;
+    -fx-background-radius: 8;
+    -fx-background-color: linear-gradient(to right, #4facfe, #00f2fe);
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 1);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to right, #00f2fe, #4facfe);
+}
+
+.button:focused {
+    -fx-border-color: transparent;
+}
+
+.table-view {
+    -fx-font-size: 14px;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 8;
+    -fx-table-cell-border-color: #eceff1;
+    -fx-background-color: #ffffff;
+}
+
+.table-column {
+    -fx-alignment: CENTER;
+}
+
+.table-cell {
+    -fx-padding: 8px;
+}
+
+.check-box {
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 5px 0;
+}
